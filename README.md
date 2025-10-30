@@ -63,13 +63,13 @@ test/
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/norakjed/hospital_system_mini_project.git
+   git clone https://github.com/norakjed/Hospital_System.git
    ```
 
 2. Navigate into the project:
 
    ```bash
-   cd hospital_system
+   cd Hospital_System
    ```
 
 3. Run the main program:
@@ -123,4 +123,10 @@ You can add this manually to your `data.json` to log in immediately:
 * Expand appointment system (reschedule, reminders)
 * Add encrypted JSON storage
 
---
+---
+
+## 📄 License
+
+This project is for **educational purposes**, open to learning, modification, and improvement.
+
+> 💡 *Developed as a 2-week mini project to explore OOP, file handling, and system design using Dart.*
