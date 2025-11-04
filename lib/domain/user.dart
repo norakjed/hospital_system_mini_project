@@ -5,6 +5,4 @@ abstract class User {
   String phoneNumber;
 
   User(this.id, this.username, this.password, this.phoneNumber);
-
-  Map<String, dynamic> toJson();
 }

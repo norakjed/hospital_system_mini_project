@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:hospital_system/data/data_manager.dart';
 import 'package:hospital_system/domain/admin.dart';
 import 'package:hospital_system/domain/doctor.dart';
@@ -9,19 +8,19 @@ import 'package:hospital_system/ui/admin_ui.dart';
 import 'package:hospital_system/ui/doctor_ui.dart';
 import 'package:hospital_system/ui/patient_ui.dart';
 
-
-
-
-
 class MenuUi {
   final HospitalSystem system = HospitalSystem();
-  final String dataFile = '../lib/data/data.json';
+  final String dataFile = 'lib/data/data.json';
 
   void start() {
-    DataManager.loadData(system, '../lib/data/data.json');
-    print("Welcome to Hospistal System");
+    print("Welcome to Hospital Management System");
+    print("Loading data...\n");
+    
+    DataManager.loadData(system, dataFile);
+    
     loginMenu();
-    DataManager.saveData(system, '../lib/data/data.json');
+    
+    DataManager.saveData(system, dataFile);
     print("Exiting... Goodbye!");
   }
 
@@ -32,6 +31,7 @@ class MenuUi {
       print("2. Exit");
 
       var choice = readInput("Choose an option: ");
+      
       if (choice == '1') {
         var username = readInput("Username: ");
         var password = readInput("Password: ");
@@ -39,7 +39,7 @@ class MenuUi {
         var user = system.login(username, password);
 
         if (user == null) {
-          print("Incorrect Username or Password!!!");
+          print("❌ Incorrect Username or Password!");
         } else if (user is Admin) {
           var ui = AdminUi(system, dataFile);
           ui.adminMenu(user);
@@ -53,13 +53,13 @@ class MenuUi {
       } else if (choice == '2') {
         break;
       } else {
-        print("Invalid Choice!!! Please try again");
+        print("Invalid Choice! Please try again");
       }
     }
   }
-}
 
-String readInput(String prompt) {
-  stdout.write(prompt);
-  return stdin.readLineSync() ?? '';
+  String readInput(String prompt) {
+    stdout.write(prompt);
+    return stdin.readLineSync() ?? '';
+  }
 }

@@ -1,11 +1,9 @@
 import 'dart:io';
-
 import 'package:hospital_system/data/data_manager.dart';
 import 'package:hospital_system/domain/admin.dart';
 import 'package:hospital_system/domain/doctor.dart';
 import 'package:hospital_system/domain/hospital_system.dart';
 import 'package:hospital_system/domain/patient.dart';
-
 
 class AdminUi {
   final HospitalSystem system;
@@ -52,8 +50,16 @@ class AdminUi {
 
     print("\n=== All Users ===");
     for (var user in system.users) {
+      var roleInfo = '';
+      if (user is Doctor) {
+        roleInfo = ' | Specialization: ${user.specialization}';
+      } else if (user is Patient) {
+        roleInfo = ' | Medical History: ${user.medicalHistory}';
+      }
+      
       print(
-        "ID: ${user.id}, Username: ${user.username}, Phone: ${user.phoneNumber}, Role: ${user.runtimeType}",
+        "ID: ${user.id} | Username: ${user.username} | "
+        "Phone: ${user.phoneNumber} | Role: ${user.runtimeType}$roleInfo",
       );
     }
   }
@@ -80,15 +86,13 @@ class AdminUi {
         final id = system.generateUserId('doctor');
         stdout.write("Specialization: ");
         var specialization = stdin.readLineSync() ?? '';
-        system.addUser(
-            Doctor(id, username, password, phone, specialization));
+        system.addUser(Doctor(id, username, password, phone, specialization));
         break;
       case 'patient':
         final id = system.generateUserId('patient');
         stdout.write("Medical history: ");
         var medicalHistory = stdin.readLineSync() ?? '';
-        system.addUser(
-            Patient(id, username, password, phone, medicalHistory));
+        system.addUser(Patient(id, username, password, phone, medicalHistory));
         break;
       default:
         print("Invalid role entered!");
