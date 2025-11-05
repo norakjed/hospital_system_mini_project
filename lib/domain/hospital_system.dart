@@ -25,7 +25,7 @@ class HospitalSystem {
     return null;
   }
 
-  // Generate User ID
+  // Generate User ID - AI
   String generateUserId(String role) {
     int count = 0;
     switch (role) {
