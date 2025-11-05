@@ -166,7 +166,7 @@ class DataManager {
 
   /// Convert JSON to Appointment
   static Appointment _jsonToAppointment(Map json) {
-    // Parse status from string to enum
+    // Parse status from string to enum - AI
     AppointmentStatus status;
     try {
       status = AppointmentStatus.values.firstWhere(

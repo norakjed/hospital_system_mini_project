@@ -118,7 +118,7 @@ class HospitalSystem {
     }
   }
 
-  // Check if doctor has conflicting appointment (within 1 hour)
+  // Check if doctor has conflicting appointment (within 1 hour) - AI
   bool hasConflictingAppointment(String doctorId, DateTime date) {
     return appointments.any((appt) {
       if (appt.doctorId != doctorId) return false;
