@@ -85,7 +85,7 @@ void _bookAppointment(Patient patient) {
     final allDoctors = system.getDoctors();
     
     // Extra safety: filter to ensure only Doctor instances
-    final doctors = allDoctors.where((u) => u is Doctor).cast().toList();
+    final doctors = allDoctors.where((u) => u is Doctor).cast().toList(); //AI
     
     if (doctors.isEmpty) {
       print("\nNo doctors available.");
@@ -114,7 +114,7 @@ void _bookAppointment(Patient patient) {
         print("Failed to book appointment.");
       } else {
         print("Appointment booked (ID: ${appt.id}).");
-        print("   Status: ${appt.getStatusDisplay()} (Waiting for doctor confirmation)");
+        print("Status: ${appt.getStatusDisplay()} (Waiting for doctor confirmation)");
         _printAppt(appt);
         DataManager.saveData(system, dataFile);
       }
