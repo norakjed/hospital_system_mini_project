@@ -1,13 +1,15 @@
 import 'user.dart';
 
 class Patient extends User {
-  String medicalHistory;
+  final String _medicalHistory;
 
   Patient(
     String id,
     String username,
     String password,
     String phoneNumber,
-    this.medicalHistory,
+    this._medicalHistory,
   ) : super(id, username, password, phoneNumber);
+
+  String get medicalHistory => _medicalHistory;
 }

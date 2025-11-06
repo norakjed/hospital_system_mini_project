@@ -30,13 +30,13 @@ class HospitalSystem {
     int count = 0;
     switch (role) {
       case 'admin':
-        count = users.where((u) => u is Admin).length + 1;
+        count = users.whereType<Admin>().length + 1;
         return 'A${count.toString().padLeft(3, '0')}';
       case 'doctor':
-        count = users.where((u) => u is Doctor).length + 1;
+        count = users.whereType<Doctor>().length + 1;
         return 'D${count.toString().padLeft(3, '0')}';
       case 'patient':
-        count = users.where((u) => u is Patient).length + 1;
+        count = users.whereType<Patient>().length + 1;
         return 'P${count.toString().padLeft(3, '0')}';
       default:
         throw Exception('Invalid role');
@@ -72,13 +72,17 @@ class HospitalSystem {
   }
 
   /// Appointment Methods ///
-  
+
   // Creates an Appointment, assigns an ID, adds to list
-  Appointment? addAppointment(String doctorId, String patientId, DateTime date) {
+  Appointment? addAppointment(
+    String doctorId,
+    String patientId,
+    DateTime date,
+  ) {
     // Validate users exist
     var doctor = findUserById(doctorId);
     var patient = findUserById(patientId);
-    
+
     if (doctor == null) {
       print('Doctor not found');
       return null;
@@ -87,11 +91,11 @@ class HospitalSystem {
       print('Patient not found');
       return null;
     }
-    if (!(doctor is Doctor)) {
+    if (doctor is! Doctor) {
       print('User $doctorId is not a doctor');
       return null;
     }
-    if (!(patient is Patient)) {
+    if (patient is! Patient) {
       print('User $patientId is not a patient');
       return null;
     }
@@ -123,7 +127,7 @@ class HospitalSystem {
     return appointments.any((appt) {
       if (appt.doctorId != doctorId) return false;
       if (appt.status == AppointmentStatus.canceled) return false;
-      
+
       var diff = appt.date.difference(date).inMinutes.abs();
       return diff < 60; // Conflict if within 1 hour
     });
@@ -133,17 +137,19 @@ class HospitalSystem {
   bool scheduleAppointment(int appointmentId, String doctorId) {
     try {
       final appt = appointments.firstWhere((a) => a.id == appointmentId);
-      
+
       if (appt.doctorId != doctorId) {
         print('You can only schedule your own appointments');
         return false;
       }
-      
+
       if (!appt.schedule()) {
-        print('Cannot schedule this appointment (status: ${appt.getStatusDisplay()})');
+        print(
+          'Cannot schedule this appointment (status: ${appt.getStatusDisplay()})',
+        );
         return false;
       }
-      
+
       return true;
     } catch (_) {
       print('Appointment not found');
@@ -155,17 +161,19 @@ class HospitalSystem {
   bool completeAppointment(int appointmentId, String doctorId) {
     try {
       final appt = appointments.firstWhere((a) => a.id == appointmentId);
-      
+
       if (appt.doctorId != doctorId) {
         print('You can only complete your own appointments');
         return false;
       }
-      
+
       if (!appt.complete()) {
-        print('Cannot complete this appointment (status: ${appt.getStatusDisplay()})');
+        print(
+          'Cannot complete this appointment (status: ${appt.getStatusDisplay()})',
+        );
         return false;
       }
-      
+
       return true;
     } catch (_) {
       print('Appointment not found');
@@ -177,12 +185,14 @@ class HospitalSystem {
   bool cancelAppointment(int appointmentId, String reason) {
     try {
       final appt = appointments.firstWhere((a) => a.id == appointmentId);
-      
+
       if (!appt.cancel(reason)) {
-        print('Cannot cancel this appointment (status: ${appt.getStatusDisplay()})');
+        print(
+          'Cannot cancel this appointment (status: ${appt.getStatusDisplay()})',
+        );
         return false;
       }
-      
+
       return true;
     } catch (_) {
       print('Appointment not found');
@@ -191,7 +201,11 @@ class HospitalSystem {
   }
 
   // Role-scoped cancellation
-  bool cancelAppointmentByDoctor(String doctorId, int appointmentId, String reason) {
+  bool cancelAppointmentByDoctor(
+    String doctorId,
+    int appointmentId,
+    String reason,
+  ) {
     try {
       final appt = appointments.firstWhere((a) => a.id == appointmentId);
       if (appt.doctorId != doctorId) {
@@ -204,7 +218,11 @@ class HospitalSystem {
     }
   }
 
-  bool cancelAppointmentByPatient(String patientId, int appointmentId, String reason) {
+  bool cancelAppointmentByPatient(
+    String patientId,
+    int appointmentId,
+    String reason,
+  ) {
     try {
       final appt = appointments.firstWhere((a) => a.id == appointmentId);
       if (appt.patientId != patientId) {
@@ -243,7 +261,9 @@ class HospitalSystem {
 
   // Get upcoming appointments
   List getUpcomingAppointments() {
-    return appointments.where((a) => a.isUpcoming() && a.canBeModified()).toList();
+    return appointments
+        .where((a) => a.isUpcoming() && a.canBeModified())
+        .toList();
   }
 
   // Get today's appointments

@@ -1,13 +1,15 @@
 import 'user.dart';
 
 class Doctor extends User {
-  String specialization;
+  final String _specialization;
 
   Doctor(
     String id,
     String username,
     String password,
     String phoneNumber,
-    this.specialization,
+    this._specialization,
   ) : super(id, username, password, phoneNumber);
+
+  String get specialization => _specialization;
 }

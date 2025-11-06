@@ -1,34 +1,57 @@
 enum AppointmentStatus {
-  pending,    // Initial state when created
-  scheduled,  // Confirmed by doctor
-  completed,  // Appointment finished
-  canceled    // Canceled by doctor or patient
+  pending, // Initial state when created
+  scheduled, // Confirmed by doctor
+  completed, // Appointment finished
+  canceled, // Canceled by doctor or patient
 }
 
 class Appointment {
-  int id;
-  String doctorId;
-  String patientId;
-  DateTime date;
-  AppointmentStatus status;
-  String? cancellationReason;
-  DateTime createdAt;
-  DateTime? completedAt;
-  DateTime? canceledAt;
+  final int _id;
+  final String _doctorId;
+  final String _patientId;
+  final DateTime _date;
+  AppointmentStatus _status;
+  String? _cancellationReason;
+  final DateTime _createdAt;
+  DateTime? _completedAt;
+  DateTime? _canceledAt;
 
   Appointment({
-    required this.id,
-    required this.doctorId,
-    required this.patientId,
-    required this.date,
-    this.status = AppointmentStatus.pending,
-    this.cancellationReason,
+    required int id,
+    required String doctorId,
+    required String patientId,
+    required DateTime date,
+    AppointmentStatus status = AppointmentStatus.pending,
+    String? cancellationReason,
     DateTime? createdAt,
-    this.completedAt,
-    this.canceledAt,
-  }) : createdAt = createdAt ?? DateTime.now() {
+    DateTime? completedAt,
+    DateTime? canceledAt,
+  }) : _id = id,
+       _doctorId = doctorId,
+       _patientId = patientId,
+       _date = date,
+       _status = status,
+       _cancellationReason = cancellationReason,
+       _createdAt = createdAt ?? DateTime.now(),
+       _completedAt = completedAt,
+       _canceledAt = canceledAt {
     _validate();
   }
+
+  // Getters
+  int get id => _id;
+  String get doctorId => _doctorId;
+  String get patientId => _patientId;
+  DateTime get date => _date;
+  AppointmentStatus get status => _status;
+  String? get cancellationReason => _cancellationReason;
+  DateTime get createdAt => _createdAt;
+  DateTime? get completedAt => _completedAt;
+  DateTime? get canceledAt => _canceledAt;
+
+  // Setters (only for fields that can be changed)
+  set status(AppointmentStatus newStatus) => _status = newStatus;
+  set cancellationReason(String? reason) => _cancellationReason = reason;
 
   /// Validation rules
   void _validate() {
@@ -50,14 +73,14 @@ class Appointment {
 
   /// Check if appointment can be modified
   bool canBeModified() {
-    return status == AppointmentStatus.pending || 
-           status == AppointmentStatus.scheduled;
+    return status == AppointmentStatus.pending ||
+        status == AppointmentStatus.scheduled;
   }
 
   /// Check if appointment can be canceled
   bool canBeCanceled() {
-    return status != AppointmentStatus.completed && 
-           status != AppointmentStatus.canceled;
+    return status != AppointmentStatus.completed &&
+        status != AppointmentStatus.canceled;
   }
 
   /// Check if appointment is in the past
@@ -68,9 +91,9 @@ class Appointment {
   /// Check if appointment is today
   bool isToday() {
     final now = DateTime.now();
-    return date.year == now.year && 
-           date.month == now.month && 
-           date.day == now.day;
+    return date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day;
   }
 
   /// Check if appointment is upcoming (within next 7 days) - AI
@@ -97,8 +120,8 @@ class Appointment {
     if (status != AppointmentStatus.scheduled) {
       return false;
     }
-    status = AppointmentStatus.completed;
-    completedAt = DateTime.now();
+    _status = AppointmentStatus.completed;
+    _completedAt = DateTime.now();
     return true;
   }
 
@@ -107,9 +130,9 @@ class Appointment {
     if (!canBeCanceled()) {
       return false;
     }
-    status = AppointmentStatus.canceled;
-    cancellationReason = reason;
-    canceledAt = DateTime.now();
+    _status = AppointmentStatus.canceled;
+    _cancellationReason = reason;
+    _canceledAt = DateTime.now();
     return true;
   }
 
@@ -130,6 +153,6 @@ class Appointment {
   /// Get formatted date - AI
   String getFormattedDate() {
     return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')} '
-           '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+        '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
   }
 }
